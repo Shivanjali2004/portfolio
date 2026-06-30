@@ -1,0 +1,635 @@
+  /* ================= GLOBAL ADJUSTMENTS ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ================= HEADER SCENE ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    background-color: #0b0625;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+header .logo {
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+header .logo span {
+    color: #9d4edd;
+}
+
+header nav ul {
+    display: flex;
+    gap: 32px;
+}
+
+header nav ul li a {
+    color: #c4c0d6;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+header nav ul li a:hover, header nav ul li a.active {
+    color: #ffffff;
+}
+
+header nav ul li a.active {
+    border-bottom: 2px solid #9d4edd;
+    padding-bottom: 6px;
+}
+
+.btn-connect {
+    background: linear-gradient(135deg, #4facfe 0%, #ee0979 100%);
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(238, 9, 121, 0.25);
+}
+
+/* ================= COSMIC BACKGROUND & HERO AREA ================= */
+.hero-section {
+    background-color: #06021a;
+    min-height: 140vh;
+    position: relative;
+    padding: 150px 8% 260px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Ambient Purple & Magenta Space Clouds */
+.nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.5;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.nebula-top-left {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #3f1997 0%, transparent 70%);
+    top: -5%;
+    left: -12%;
+}
+
+.nebula-top-right {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #d01373 0%, transparent 70%);
+    top: 5%;
+    right: -10%;
+}
+
+/* Floating Code elements */
+.floating-symbol {
+    position: absolute;
+    font-weight: 700;
+    opacity: 0.22;
+    z-index: 2;
+    font-size: 1.3rem;
+    font-family: monospace;
+}
+.sym-1 { color: #bf55ec; top: 18%; left: 36%; }
+.sym-2 { color: #f4d03f; top: 22%; left: 56%; }
+.sym-3 { color: #2ecc71; top: 32%; left: 48%; font-size: 1.1rem; }
+.sym-4 { color: #2980b9; top: 42%; left: 54%; font-size: 1.1rem; }
+.sym-5 { color: #e67e22; top: 36%; right: 10%; }
+.sym-6 { color: #1abc9c; top: 48%; right: 8%; }
+.sym-7 { color: #9b59b6; top: 58%; right: 18%; }
+
+/* Main layout inner rows */
+.hero-main-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.hero-left-intro {
+    flex: 1.1;
+    max-width: 580px;
+}
+
+.handwave-badge {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e1daff;
+    padding: 7px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.profile-name {
+    color: #ffffff;
+    font-size: 4.6rem;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.name-split-color {
+    background: linear-gradient(to right, #ec5497, #a255ec);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.role-designation {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.role-designation span {
+    color: #cca4ff;
+}
+
+.profile-bio {
+    color: #a09cb9;
+    font-size: 0.98rem;
+    margin-top: 16px;
+    line-height: 1.65;
+    max-width: 480px;
+}
+
+.hero-buttons-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.btn-solid-gradient {
+    background: linear-gradient(135deg, #4facfe 0%, #a255ec 100%);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 15px rgba(162, 85, 236, 0.3);
+}
+
+.btn-solid-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(162, 85, 236, 0.45);
+}
+
+.btn-transparent-outline {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.02);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-transparent-outline:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: #ffffff;
+}
+
+.hero-social-strip {
+    display: flex;
+    gap: 22px;
+    margin-top: 36px;
+}
+
+.hero-social-strip a {
+    color: #a09cb9;
+    font-size: 1.2rem;
+}
+
+.hero-social-strip a:hover {
+    color: #ffffff;
+}
+
+/* ================= PORTRAIT FRAME ================= */
+.hero-right-portrait {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glowing-image-card {
+    position: relative;
+    width: 320px;
+    height: 430px;
+    background: linear-gradient(135deg, #a255ec, #ec5497);
+    border-radius: 40px;
+    padding: 2.5px;
+    transform: perspective(1000px) rotateY(-14deg) rotateX(8deg);
+    box-shadow: -25px 25px 50px rgba(0, 0, 0, 0.55);
+}
+
+.image-inner-container {
+    width: 100%;
+    height: 100%;
+    background-color: #0b0625;
+    border-radius: 38px;
+    overflow: hidden;
+}
+
+.image-inner-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= CENTRAL GLASS PANEL METRICS ================= */
+.metrics-glass-panel {
+    width: 100%;
+    background: rgba(12, 7, 36, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 26px;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+    z-index: 20;
+    margin-top: 60px;
+}
+
+.metric-block {
+    text-align: center;
+    flex: 1;
+}
+
+.divider-left {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.metric-icon-wrap {
+    font-size: 1.2rem;
+    color: #ea5497;
+    margin-bottom: 6px;
+}
+
+.metric-block h2 {
+    color: #ffffff;
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.metric-block p {
+    color: #928dae;
+    font-size: 0.82rem;
+    margin-top: 2px;
+}
+
+/* Scroll Indicators */
+.scroll-arrow-indicator {
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 20;
+}
+
+.arrow-circle-btn {
+    width: 36px;
+    height: 36px;
+    background-color: #a255ec;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 10px rgba(162, 85, 236, 0.4);
+}
+
+.scroll-arrow-indicator span {
+    color: #8c87ab;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Section Curve Cut Wave */
+.wave-transition-shape {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.wave-transition-shape svg {
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 70px;
+}
+
+.wave-transition-shape .wave-color-fill {
+    fill: #ffffff;
+}
+
+/* ================= ABOUT ME LIGHT PANEL ================= */
+.about-me-section {
+    background-color: #ffffff;
+    padding: 110px 8%;
+}
+
+.about-inner-layout {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-narrative-col {
+    flex: 1;
+}
+
+.section-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #0e092b;
+    margin-bottom: 24px;
+}
+
+.section-title span {
+    color: #a255ec;
+}
+
+.about-text-paras p {
+    color: #585370;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.btn-secondary-purple {
+    border: 1px solid #a255ec;
+    color: #a255ec;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(162, 85, 236, 0.01);
+    margin-top: 10px;
+}
+
+.btn-secondary-purple:hover {
+    background-color: #a255ec;
+    color: #ffffff;
+}
+
+/* 4-Box Info Grid */
+.about-cards-four-grid {
+    flex: 1.2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.profile-mini-card {
+    background-color: #fcfbfe;
+    border: 1px solid #f3effb;
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-mini-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(162, 85, 236, 0.05);
+}
+
+.icon-sphere {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+}
+
+.icon-purple { background-color: #f2ebff; color: #8a3ffc; }
+.icon-pink { background-color: #ffe6f2; color: #ff3b9a; }
+.icon-blue { background-color: #e6f6ff; color: #00a3ff; }
+.icon-green { background-color: #e8f9f0; color: #00ba61; }
+
+.profile-mini-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0e092b;
+}
+
+.profile-mini-card .card-title-sub {
+    font-size: 0.88rem;
+    color: #585370;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.profile-mini-card .card-desc-sub {
+    font-size: 0.82rem;
+    color: #8984a3;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+/* ================= BASE FEATURE STRIP SECTION ================= */
+.why-work-wrapper {
+    margin-top: 120px;
+    text-align: center;
+}
+
+.section-sub-tag {
+    color: #a255ec;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.center-sub-heading {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0e092b;
+    margin-top: 8px;
+}
+
+.sub-heading-border-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, #ec5497, #a255ec);
+    margin: 14px auto 50px auto;
+    border-radius: 2px;
+}
+
+.four-features-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-strip-card {
+    background-color: #fcfbfe;
+    border: 1px solid #f3effb;
+    border-radius: 16px;
+    padding: 35px 24px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.feature-strip-card:hover {
+    transform: translateY(-5px);
+}
+
+.strip-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+.color-p { background-color: #f2ebff; color: #8a3ffc; }
+.color-pink-s { background-color: #ffe6f2; color: #ff3b9a; }
+.color-blue-s { background-color: #e6f6ff; color: #00a3ff; }
+.color-green-s { background-color: #e8f9f0; color: #00ba61; }
+
+.feature-strip-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0e092b;
+    margin-bottom: 10px;
+}
+
+.feature-strip-card p {
+    font-size: 0.85rem;
+    color: #726d8d;
+    line-height: 1.6;
+}
+
+.strip-bottom-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+}
+.purple-l { background-color: #8a3ffc; }
+.pink-l { background-color: #ff3b9a; }
+.blue-l { background-color: #00a3ff; }
+.green-l { background-color: #00ba61; }
+
+/* ================= BREAKPOINTS RESPONSIVENESS ================= */
+@media (max-width: 1100px) {
+    .four-features-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 992px) {
+    header nav { display: none; }
+    .hero-main-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    .hero-left-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .profile-name { font-size: 3.2rem; }
+    .glowing-image-card { transform: none; }
+    .metrics-glass-panel {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    .divider-left { border-left: none; }
+    .about-inner-layout { flex-direction: column; }
+    .about-cards-four-grid { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    .about-cards-four-grid, .four-features-row { grid-template-columns: 1fr; }
+    .profile-name { font-size: 2.6rem; }
+    .glowing-image-card { width: 270px; height: 360px; }
+}
+/* Style the main text and typed text wrapper */
+.typing-text {
+  color: #ffffff; /* Makes "I am a" crisp white */
+  font-size: 1.2rem; /* Adjust font size to match your design */
+  font-weight: 500;
+}
+
+/* Force the dynamic text to stand out in your signature purple/pink */
+#typed-element {
+  color: #bc6ff1; /* Bright neon purple to match your UI */
+  font-weight: 700;
+}
+
+/* Style the blinking cursor so it matches */
+.typed-cursor {
+  color: #bc6ff1 !important; 
+  font-weight: 700;
+}
